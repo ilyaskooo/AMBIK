@@ -1,0 +1,8 @@
+.env
+.env.*
+!.env.example
+data/local-*
+node_modules
+*.log
+logs/
+.DS_Store

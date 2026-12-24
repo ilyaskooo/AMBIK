@@ -1,0 +1,47 @@
+services:
+  - type: web
+    name: ambik
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: "echo no-dependencies"
+    startCommand: node server.js
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22"
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: APP_USER
+        sync: false
+      - key: APP_PASS
+        sync: false
+      - key: APP_PASS_HASH
+        sync: false
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+      - key: GOOGLE_REFRESH_TOKEN
+        sync: false
+      - key: DRIVE_OBSIDIAN_FOLDER_ID
+        sync: false
+      - key: DRIVE_BASE_DOC_ID
+        sync: false
+      - key: DRIVE_VENUES_FILE_ID
+        sync: false
+      - key: DRIVE_APP_DATA_FOLDER_ID
+        sync: false
+      - key: AI_PROVIDER
+        value: auto
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-2.5-flash
+      - key: GROQ_API_KEY
+        sync: false
+      - key: OPENROUTER_API_KEY
+        sync: false
